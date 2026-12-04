@@ -1,0 +1,196 @@
+{
+  "service": "tollappeal",
+  "domain_label": "高速绿通查验复核",
+  "seeded_at": "2026-12-01T00:00:00Z",
+  "lexicon": [
+    {
+      "rule_id": "T-01",
+      "source": "活鱼水车申诉",
+      "canonical": "鲜活水产绿通查验复核",
+      "priority": 25,
+      "equiv_group": "toll-aqua",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    },
+    {
+      "rule_id": "T-02",
+      "source": "活鱼水车申诉",
+      "canonical": "普通普货计重申诉",
+      "priority": 4,
+      "equiv_group": "toll-plain",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    },
+    {
+      "rule_id": "T-03",
+      "source": "蔬菜混装复检",
+      "canonical": "多品类果蔬混装绿通复核",
+      "priority": 18,
+      "equiv_group": "toll-veg",
+      "eff_start": "2026-01-01T00:00:00Z",
+      "eff_end": "2027-01-01T00:00:00Z"
+    }
+  ],
+  "items": [
+    {
+      "item_id": "TOL-1101",
+      "title": "鲜活水产绿通查验复核 拍照快审入口",
+      "zone": "华东主线",
+      "code": "GRN-AQUA-A",
+      "tags": [
+        "鲜活水产绿通查验复核",
+        "对照组",
+        "快审",
+        "水产"
+      ],
+      "base_metric": 180.0,
+      "base_score": 0.91,
+      "exposure_pos": 1,
+      "is_new": false,
+      "arm": "control",
+      "layer": "green_entry",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "TOL-1102",
+      "title": "鲜活水产绿通查验复核 视频连线复核入口",
+      "zone": "华东主线",
+      "code": "GRN-AQUA-B",
+      "tags": [
+        "鲜活水产绿通查验复核",
+        "实验组",
+        "视频",
+        "水产"
+      ],
+      "base_metric": 210.0,
+      "base_score": 0.93,
+      "exposure_pos": 2,
+      "is_new": true,
+      "arm": "treatment",
+      "layer": "green_entry",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "TOL-1103",
+      "title": "多品类果蔬混装绿通复核 车厢全景入口",
+      "zone": "华中主线",
+      "code": "GRN-VEG-A",
+      "tags": [
+        "多品类果蔬混装绿通复核",
+        "果蔬",
+        "对照组"
+      ],
+      "base_metric": 195.0,
+      "base_score": 0.86,
+      "exposure_pos": 3,
+      "is_new": false,
+      "arm": "control",
+      "layer": "green_entry",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "TOL-1104",
+      "title": "鲜活水产绿通查验复核 已废止人工纸单通道",
+      "zone": "华东主线",
+      "code": "GRN-STOP",
+      "tags": [
+        "鲜活水产绿通查验复核",
+        "纸单"
+      ],
+      "base_metric": 320.0,
+      "base_score": 0.96,
+      "exposure_pos": 1,
+      "is_new": false,
+      "arm": "treatment",
+      "layer": "green_entry",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "TOL-1105",
+      "title": "鲜活水产绿通查验复核 省界跨区直通入口",
+      "zone": "西南主线",
+      "code": "GRN-AQUA-C",
+      "tags": [
+        "鲜活水产绿通查验复核",
+        "跨省",
+        "实验组"
+      ],
+      "base_metric": 225.0,
+      "base_score": 0.85,
+      "exposure_pos": 4,
+      "is_new": true,
+      "arm": "treatment",
+      "layer": "green_entry",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    }
+  ],
+  "restrictions": [
+    {
+      "item_id": "TOL-1104",
+      "reason": "LEGACY_PAPER_LANE_FROZEN",
+      "win_start": "2026-01-01T00:00:00Z",
+      "win_end": "2027-01-01T00:00:00Z",
+      "suspended": true
+    }
+  ],
+  "telemetry": [
+    {
+      "item_id": "TOL-1101",
+      "value": 175.0,
+      "unit": "ms",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-01T08:00:00Z",
+      "ingested_at": "2026-12-01T08:02:00Z",
+      "arm": "control",
+      "exposures": 500,
+      "failures": 4
+    },
+    {
+      "item_id": "TOL-1102",
+      "value": 0.205,
+      "unit": "sec",
+      "schema_ver": "v1",
+      "sampled_at": "2026-12-01T08:10:00Z",
+      "ingested_at": "2026-12-01T08:12:00Z",
+      "arm": "treatment",
+      "exposures": 495,
+      "failures": 6
+    },
+    {
+      "item_id": "TOL-1102",
+      "value": 980.0,
+      "unit": "ms",
+      "schema_ver": "v2",
+      "sampled_at": "2026-12-02T17:00:00Z",
+      "ingested_at": "2026-12-02T17:02:00Z",
+      "arm": "treatment",
+      "exposures": 900,
+      "failures": 120
+    }
+  ],
+  "queries": {
+    "normal": {
+      "text": "活鱼水车申诉 水产",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": "华东主线",
+      "subject_id": "driver-8821"
+    },
+    "dirty": {
+      "text": "活鱼水车申诉́ 华东",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": "",
+      "subject_id": "driver-9910"
+    },
+    "zero": {
+      "text": "危化品罐车超载豁免申请",
+      "at": "2026-12-02T10:00:00Z",
+      "zone": "",
+      "subject_id": "driver-0001"
+    }
+  }
+}

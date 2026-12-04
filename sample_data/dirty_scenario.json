@@ -1,0 +1,76 @@
+{
+  "service": "tollappeal",
+  "dirty_batch_id": "tol-dirty-batch-01",
+  "valid_batch_id": "tol-valid-batch-01",
+  "normal_query": {
+    "text": "活鱼水车申诉 水产",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": "华东主线",
+    "subject_id": "driver-8821"
+  },
+  "dirty_query": {
+    "text": "活鱼水车申诉́ 华东",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": "",
+    "subject_id": "driver-9910"
+  },
+  "zero_query": {
+    "text": "危化品罐车超载豁免申请",
+    "at": "2026-12-02T10:00:00Z",
+    "zone": "",
+    "subject_id": "driver-0001"
+  },
+  "stage_valid_rows": [
+    {
+      "item_id": "TOL-1106",
+      "title": "鲜活水产绿通查验复核 语音补证辅助入口",
+      "zone": "华东主线",
+      "code": "GRN-AQUA-D",
+      "tags": [
+        "鲜活水产绿通查验复核",
+        "语音",
+        "对照组",
+        "水产"
+      ],
+      "base_metric": 165.0,
+      "base_score": 0.9,
+      "exposure_pos": 2,
+      "is_new": true,
+      "arm": "control",
+      "layer": "green_entry",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    }
+  ],
+  "stage_rows": [
+    {
+      "item_id": "TOL-1106",
+      "title": "鲜活水产绿通查验复核 语音补证辅助入口",
+      "zone": "华东主线",
+      "code": "GRN-AQUA-D",
+      "tags": [
+        "鲜活水产绿通查验复核",
+        "语音",
+        "对照组",
+        "水产"
+      ],
+      "base_metric": 165.0,
+      "base_score": 0.9,
+      "exposure_pos": 2,
+      "is_new": true,
+      "arm": "control",
+      "layer": "green_entry",
+      "window_start": "2026-01-01T00:00:00Z",
+      "window_end": "2027-06-01T00:00:00Z"
+    },
+    {
+      "item_id": "",
+      "title": "无入口编号脏行",
+      "zone": "华东主线",
+      "code": "",
+      "tags": [],
+      "base_metric": -10.0,
+      "base_score": 0.2
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "service": "tollappeal",
+  "title": "高速绿通查验复核入口实验",
+  "actor": "高速收费稽核运营师",
+  "mode": "experiment",
+  "http": {
+    "host": "0.0.0.0",
+    "port": 18250,
+    "endpoint": "/api/v1/appeals"
+  },
+  "storage": {
+    "engine": "sqlite3-wal",
+    "env_var": "TOLLAPPEAL_DB_PATH",
+    "default_path": "data/tollappeal_ledger.sqlite3"
+  },
+  "domain_schema": {
+    "zone_field": "plaza_region",
+    "metric_name": "pass_latency_ms",
+    "metric_unit": "ms",
+    "alt_unit": "sec",
+    "alt_scale": 1000.0,
+    "result_field": "routed_entries"
+  },
+  "modules": [
+    {
+      "id": "M1",
+      "package": "appeal_parser",
+      "title": "绿通货类术语解析",
+      "entry": "lexicon"
+    },
+    {
+      "id": "M2",
+      "package": "lane_catalog",
+      "title": "复核入口配置签发",
+      "entry": "stage/publish/restore"
+    },
+    {
+      "id": "M3",
+      "package": "policy_freeze_gate",
+      "title": "政策停用与时段拦截",
+      "entry": "restrictions"
+    },
+    {
+      "id": "M4",
+      "package": "entry_recall",
+      "title": "入口候选项双路召回",
+      "entry": "appeals"
+    },
+    {
+      "id": "M5",
+      "package": "srm_telemetry",
+      "title": "SRM 失衡与错误率监测",
+      "entry": "telemetry"
+    },
+    {
+      "id": "M6",
+      "package": "experiment_router",
+      "title": "互斥哈希分流与熔断",
+      "entry": "appeals"
+    },
+    {
+      "id": "M7",
+      "package": "guardrail_ledger",
+      "title": "分流熔断审计台账",
+      "entry": "receipt/feedback"
+    }
+  ]
+}

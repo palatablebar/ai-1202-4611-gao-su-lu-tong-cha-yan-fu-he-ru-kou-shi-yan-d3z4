@@ -1,0 +1,23 @@
+services:
+  tollappeal-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${TOLLAPPEAL_PORT:-18250}:18250"
+    environment:
+      TOLLAPPEAL_DB_PATH: /app/data/tollappeal_ledger.sqlite3
+      TOLLAPPEAL_PORT: "18250"
+      PYTHONPATH: /app/src
+    volumes:
+      - tollappeal_data:/app/data
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; r = urllib.request.urlopen('http://127.0.0.1:18250/healthz', timeout=2); assert r.status == 200"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 3s
+    restart: unless-stopped
+
+volumes:
+  tollappeal_data:
