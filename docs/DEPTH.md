@@ -31,3 +31,7 @@
 | TRAP-50 | 监测实验分组流量配比偏斜（SRM）及异常失败率，超阈值立即触发护栏告警与熔断 | `src/tollappeal/srm_telemetry/guardrail_stats.py` | `tests/test_srm_telemetry.py::TestAppealLaneTelemetry::test_srm_guardrail_breach_detection` |
 | TRAP-53 | 上游词典、目录、禁售或遥测任一变更均推进对应世代位并向回执与审计模块实时传播 | `src/tollappeal/guardrail_ledger/service.py` | `tests/test_guardrail_ledger.py::TestAppealLaneAudit::test_edition_vector_propagation` |
 | TRAP-54 | 脏查询、空白字符或过期凭据进入请求链时优雅退化并返回清晰可观测状态，不崩溃 | `src/tollappeal/appeal_parser/service.py` | `tests/test_appeal_parser.py::TestAppealLaneLexicon::test_dirty_query_graceful_degradation` |
+| TRAP-61 | 查验耗时按半衰期时间衰减在对数域加权平滑：新读数立即可见、单次尖峰杠杆受限、旧读数影响随时间减弱 | `src/tollappeal/srm_telemetry/guardrail_stats.py` | `tests/test_srm_telemetry.py::TestAppealLaneTelemetry::test_smoothed_signal_dampens_single_spike` |
+| TRAP-62 | 停办入口耗时飙高仅影响自身估值，其他入口的平滑估值与最终分数保持照旧 | `src/tollappeal/srm_telemetry/guardrail_stats.py` | `tests/test_experiment_router.py::TestAppealLaneRanker::test_suspended_lane_spike_keeps_other_scores` |
+| TRAP-63 | 入口持续变慢时平滑估值持续抬升并被降权，单次尖峰不撼动最贴合申诉入口的排名 | `src/tollappeal/experiment_router/mutex_bucketer.py` | `tests/test_experiment_router.py::TestAppealLaneRanker::test_sustained_slowness_downweights_entry` |
+| TRAP-64 | 清单先按耗时感知最终分排序再截断到上限，靠后的合规入口凭较短耗时也能进榜 | `src/tollappeal/experiment_router/mutex_bucketer.py` | `tests/test_experiment_router.py::TestAppealLaneRanker::test_truncation_admits_faster_lower_ranked_entry` |

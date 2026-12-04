@@ -15,6 +15,7 @@ class AppealLaneRankedEntry:
     tol_dec_reason: str
     tol_ood: bool = False
     tol_exp_arm: str = ""
+    tol_sig_smooth: float = 0.0
     tol_quote: str = ""
     tol_qstart: int = -1
     tol_qend: int = -1
@@ -32,6 +33,7 @@ class AppealLaneRankedEntry:
                 "unit": "ms",
                 "source": self.tol_sig_src,
                 "fallback_reason": self.tol_fb_reason,
+                "smoothed_value": round(self.tol_sig_smooth, 6),
             },
             "decision_reason": self.tol_dec_reason,
             "ood_rejected": self.tol_ood,

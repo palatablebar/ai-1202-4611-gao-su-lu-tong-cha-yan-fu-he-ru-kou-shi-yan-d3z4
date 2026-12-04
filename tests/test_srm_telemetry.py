@@ -89,6 +89,89 @@ class TestAppealLaneTelemetry(unittest.TestCase):
         self.assertEqual(res["telemetry_generation"], g0 + 1)
         self.assertEqual(self.svc.active_tol_schema(), "v3")
 
+    def test_smoothed_signal_dampens_single_spike(self) -> None:
+        """TRAP-61: 单次尖峰只部分抬升平滑估值，但新出现的拥堵在估值中可见。"""
+        tol_at = "2026-12-02T14:00:00Z"
+        for tol_val, tol_ts in (
+            (210.0, "2026-12-02T11:00:00Z"),
+            (215.0, "2026-12-02T12:00:00Z"),
+            (980.0, "2026-12-02T12:30:00Z"),
+            (208.0, "2026-12-02T13:00:00Z"),
+        ):
+            self.svc.ingest_tol_point(
+                {
+                    "item_id": "TOL-1102",
+                    "value": tol_val,
+                    "unit": "ms",
+                    "schema_ver": "v2",
+                    "sampled_at": tol_ts,
+                    "ingested_at": tol_ts,
+                },
+                tol_at,
+            )
+        items = self.cat.list_tol_items()
+        sig = self.svc.resolve_tol_bundle(items, tol_at).tol_signals["TOL-1102"]
+        self.assertLess(sig.tol_smooth_val, 980.0 * 0.5)
+        self.assertGreater(sig.tol_smooth_val, 205.0 * 1.2)
+        self.assertGreater(sig.tol_smooth_val, sig.tol_canon_val)
+
+    def test_smoothed_signal_decays_old_readings(self) -> None:
+        """TRAP-61: 旧读数权重随半衰期衰减，平滑估值贴近新读数而非陈旧尖峰。"""
+        tol_at = "2026-12-02T14:00:00Z"
+        self.svc.ingest_tol_point(
+            {
+                "item_id": "TOL-1103",
+                "value": 5000.0,
+                "unit": "ms",
+                "schema_ver": "v2",
+                "sampled_at": "2026-11-20T14:00:00Z",
+                "ingested_at": "2026-11-20T14:05:00Z",
+            },
+            tol_at,
+        )
+        self.svc.ingest_tol_point(
+            {
+                "item_id": "TOL-1103",
+                "value": 190.0,
+                "unit": "ms",
+                "schema_ver": "v2",
+                "sampled_at": "2026-12-02T13:30:00Z",
+                "ingested_at": "2026-12-02T13:31:00Z",
+            },
+            tol_at,
+        )
+        items = self.cat.list_tol_items()
+        sig = self.svc.resolve_tol_bundle(items, tol_at).tol_signals["TOL-1103"]
+        self.assertGreater(sig.tol_smooth_val, 150.0)
+        self.assertLess(sig.tol_smooth_val, 400.0)
+
+    def test_suspended_lane_spike_leaves_other_signals_unchanged(self) -> None:
+        """TRAP-62: 停办入口耗时飙高时，其他入口的平滑估值保持不变。"""
+        items = self.cat.list_tol_items()
+        tol_before = self.svc.resolve_tol_bundle(items, "2026-12-02T10:00:00Z")
+        self.svc.ingest_tol_point(
+            {
+                "item_id": "TOL-1104",
+                "value": 60000.0,
+                "unit": "ms",
+                "schema_ver": "v2",
+                "sampled_at": "2026-12-02T10:30:00Z",
+                "ingested_at": "2026-12-02T10:31:00Z",
+            },
+            "2026-12-02T10:31:00Z",
+        )
+        tol_after = self.svc.resolve_tol_bundle(items, "2026-12-02T11:00:00Z")
+        for tol_lid in ("TOL-1101", "TOL-1102", "TOL-1103", "TOL-1105"):
+            self.assertAlmostEqual(
+                tol_before.tol_signals[tol_lid].tol_smooth_val,
+                tol_after.tol_signals[tol_lid].tol_smooth_val,
+                places=6,
+            )
+        self.assertGreater(
+            tol_after.tol_signals["TOL-1104"].tol_smooth_val,
+            tol_before.tol_signals["TOL-1104"].tol_smooth_val,
+        )
+
     def test_negative_or_unknown_unit_handled(self) -> None:
         with self.assertRaises(ValueError):
             self.svc.ingest_tol_point(

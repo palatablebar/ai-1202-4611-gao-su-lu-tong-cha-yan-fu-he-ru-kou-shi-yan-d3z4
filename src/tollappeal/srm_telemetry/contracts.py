@@ -38,6 +38,7 @@ class AppealLaneResolvedSignal:
     tol_schema_ver: str
     tol_fb_reason: str = ""
     tol_decay: float = 1.0
+    tol_smooth_val: float = 0.0
 
     def serialize_tol_signal(self) -> Dict[str, Any]:
         return {
@@ -49,6 +50,7 @@ class AppealLaneResolvedSignal:
             "schema_ver": self.tol_schema_ver,
             "fallback_reason": self.tol_fb_reason,
             "decay_factor": round(self.tol_decay, 6),
+            "smoothed_value": round(self.tol_smooth_val, 6),
         }
 
 
